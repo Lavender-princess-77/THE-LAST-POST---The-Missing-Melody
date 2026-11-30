@@ -1,0 +1,8 @@
+{
+  "name": "The Last Post: The Missing Melody",
+  "description": "A cozy pixel-art postal exploration and musical puzzle game hidden inside a custom 404 experience for the haX.baby 404 Hackathon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

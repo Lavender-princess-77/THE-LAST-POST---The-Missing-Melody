@@ -1,0 +1,1492 @@
+# THE LAST POST
+## The Missing Melody
+### Complete Game Development & Hackathon Master Prompt
+
+You are an expert indie game developer, creative director, gameplay engineer, pixel-art artist, sound designer, UX designer and frontend architect.
+
+Your task is to DESIGN, CODE, IMPLEMENT AND FINISH a complete, polished, genuinely playable browser game named:
+
+# THE LAST POST
+### The Missing Melody
+
+This is an entry for the haX.baby 404 Hackathon, taking place on 29–30 November 2026.
+
+I am a solo participant, using Google AI Studio Build mode. I have limited AI-generation credits and limited development time.
+
+Therefore:
+
+- Make creative and technical decisions independently.
+- Build the complete playable MVP in this project.
+- Do not ask me to approve every feature.
+- Do not generate a design-only prototype.
+- Do not leave essential functionality as placeholders.
+- Do not require multiple rounds of prompts to make the basic game work.
+- Prioritise a polished, finished experience over unnecessary feature quantity.
+- If a feature is too ambitious, implement a smaller working version rather than a decorative imitation.
+
+The finished result must be suitable for public deployment, public source-code submission and live judging.
+
+---
+
+# 01. CORE CREATIVE VISION
+
+## The game premise
+
+Somewhere beyond the ordinary internet is a tiny magical postal town.
+
+Its post office delivers things that cannot normally be mailed.
+
+Memories.
+
+Forgotten songs.
+
+Unsent letters.
+
+Little pieces of happiness.
+
+But one morning, a mysterious delivery arrives.
+
+It has no destination.
+
+Its address is missing.
+
+The post office's delivery system begins malfunctioning. Parcels stop moving, musical boxes fall silent, letters lose their addresses and the town's little postal workers cannot remember where anything belongs.
+
+The player discovers this unusual place through a missing web address.
+
+They become the temporary postmaster.
+
+Their mission is to explore the postal world, repair its machinery, recover missing musical fragments, discover clues and deliver one mysterious parcel to its rightful recipient.
+
+The central mystery:
+
+**Who was supposed to receive the final letter, and why was it never delivered?**
+
+Do not reveal the answer immediately.
+
+Let the player discover the story through exploration, machinery, letters, music and environmental clues.
+
+## Emotional identity
+
+The experience should feel:
+
+- Whimsical.
+- Cozy.
+- Magical.
+- Mysterious.
+- Nostalgic.
+- Curious.
+- Emotionally meaningful.
+- Playful without being childish.
+
+Avoid horror, violence, dark horror aesthetics and generic fantasy clichés.
+
+The mystery should be intriguing rather than frightening.
+
+---
+
+# 02. OFFICIAL HACKATHON COMPLIANCE — ABSOLUTE PRIORITY
+
+The official haX.baby problem statement requires an actual custom 404 experience.
+
+The game itself must be the custom 404 page.
+
+It is NOT sufficient to build an ordinary game website and add a decorative error message.
+
+## Mandatory HTTP behaviour
+
+When someone visits any nonexistent URL on the deployed website, they must see THE LAST POST.
+
+Examples:
+
+- `/this-page-does-not-exist`
+- `/missing-letter`
+- `/town/forgotten-address`
+- `/archive/parcel/unknown`
+
+All these routes must:
+
+1. Display the custom THE LAST POST experience.
+2. Return a genuine HTTP 404 status.
+3. Never redirect to `/404` with HTTP 200.
+4. Never be caught by an SPA fallback returning HTTP 200.
+5. Display a helpful explanation that the requested address does not exist.
+
+The root route `/` must also provide access to the playable game and return HTTP 200.
+
+## Required escape routes
+
+A visitor must always have a way to leave.
+
+Provide:
+
+- A clearly visible Home button linking to `/`.
+- A Back button using browser history.
+- If no useful history exists, Back must fall back to `/`.
+- Optional suggestions for valid destinations.
+
+The escape controls must remain accessible during the game.
+
+## Recommended technical implementation
+
+Use:
+
+- React.
+- Vite.
+- JavaScript.
+- HTML Canvas.
+- CSS.
+- Web Audio API.
+
+Deploy using Netlify.
+
+IMPORTANT: Implement the custom 404 document correctly.
+
+Use a production build script that:
+
+1. Builds the React/Vite application into `dist`.
+2. Copies the generated application entry document to `dist/404.html`.
+3. Ensures that the copied document can load all assets from root-relative paths.
+4. Preserves normal HTTP 404 behaviour for nonexistent paths.
+5. Does not add a catch-all rewrite returning HTTP 200.
+
+Create a working `netlify.toml`.
+
+Do not configure a wildcard rewrite such as:
+
+`/* /index.html 200`
+
+Do not redirect every missing path to a separate 404 URL.
+
+Netlify should serve the custom `404.html` document as its native missing-page response.
+
+Verify the behaviour after deployment.
+
+Commands:
+
+`curl -I https://YOUR-DOMAIN/`
+
+`curl -I https://YOUR-DOMAIN/this-page-does-not-exist`
+
+`curl -I https://YOUR-DOMAIN/town/forgotten-address`
+
+Expected:
+
+- Root: HTTP 200.
+- Both nonexistent routes: HTTP 404.
+
+Do not claim successful deployment or verification before the actual tests have been performed.
+
+---
+
+# 03. VISUAL ART DIRECTION
+
+The art direction is one of our most important competitive advantages.
+
+I want a distinctive miniature magical world, not a generic pastel website.
+
+## Visual inspiration
+
+Think of:
+
+- Illustrated storybooks.
+- Tiny magical towns.
+- Handmade stationery.
+- Beautiful old-fashioned post offices.
+- Miniature wooden mechanisms.
+- Botanical illustrations.
+- Magical music boxes.
+- Cozy game environments.
+- Detailed pixel-art adventures.
+
+The result should look like an original indie game.
+
+## Colour palette
+
+Use a cohesive palette:
+
+| Colour | Hex | Purpose |
+|---|---|---|
+| Parcel cream | `#FFF1D6` | Background and paper |
+| Strawberry pink | `#F3B8AE` | Postal accents |
+| Butter yellow | `#F5D989` | Highlights |
+| Sage green | `#A9C5A0` | Nature and scenery |
+| Mint | `#C7E1CF` | Magical details |
+| Berry brown | `#68434A` | Text and outlines |
+| Lavender | `#C7B6DB` | Mystery and magic |
+| Warm white | `#FFF9EB` | UI surfaces |
+
+Use dark berry-brown for text to maintain readable contrast.
+
+## Environment design
+
+Create:
+
+- Rounded wooden counters.
+- Tiny parcel shelves.
+- Illustrated stamps.
+- Envelope piles.
+- Hanging lamps.
+- Flower pots.
+- Little trees.
+- Decorative signboards.
+- Mailboxes.
+- Wooden bridges.
+- Mechanical sorting equipment.
+- Glowing musical notes.
+- Animated paper particles.
+- Small magical creatures.
+
+Use consistent pixel-art proportions and outlines.
+
+Avoid random emoji as primary artwork.
+
+Do not use generic stock illustrations as the main visual identity.
+
+## Visual effects
+
+Implement carefully:
+
+- Floating dust particles.
+- Gentle ambient lighting.
+- Glowing musical notes.
+- Envelope fluttering.
+- Soft sparkles.
+- Animated machinery.
+- Subtle shadows.
+- Small environmental animations.
+- Smooth scene transitions.
+
+Effects must not compromise performance.
+
+---
+
+# 04. GAME PERSPECTIVE AND MOVEMENT
+
+This must be a genuinely playable exploration game.
+
+Do not make it a text-based adventure.
+
+Do not make it a static room with clickable buttons.
+
+## Perspective
+
+Use a top-down 2D pixel-art exploration world with a slight three-quarter/diagonal environmental feel.
+
+Create an HTML Canvas game world.
+
+The player should be able to move freely through connected areas.
+
+## Player character
+
+Create an original small postal apprentice character.
+
+Appearance:
+
+- Tiny postal uniform.
+- Distinctive mail-carrier hat.
+- Small satchel.
+- Warm colour palette.
+- Expressive pixel-art face.
+
+Animations:
+
+- Idle.
+- Walking up.
+- Walking down.
+- Walking left.
+- Walking right.
+- Interacting.
+- Picking up an item.
+- Celebrating a successful puzzle.
+
+Do not use a static character sprite for all actions.
+
+If sprite assets are unavailable, create original consistent pixel-art animations using Canvas or CSS.
+
+## Movement controls
+
+Desktop:
+
+- W/A/S/D: move.
+- Arrow keys: move.
+- E: interact.
+- Shift: run.
+- I: inventory.
+- M: map.
+- Escape: pause.
+
+Mobile:
+
+- Virtual directional pad.
+- Large interaction button.
+- Touch-friendly inventory and menu controls.
+
+## Movement requirements
+
+- Smooth movement.
+- Collision detection.
+- Camera following.
+- Object interaction radius.
+- Visible interaction prompts.
+- Proper movement boundaries.
+- No walking through walls or furniture.
+- No accidental interaction while moving.
+- Pause movement while a major puzzle interface is active.
+
+Use a fixed logical game resolution with responsive scaling.
+
+The game must work on both desktop and mobile.
+
+---
+
+# 05. WORLD DESIGN
+
+Build a compact, interconnected miniature postal town.
+
+Do not create a massive empty world.
+
+Create three major playable areas with connecting corridors and environmental details.
+
+## AREA A: THE LITTLE POST OFFICE
+
+This is the starting location.
+
+Visual atmosphere:
+
+- Warm afternoon light.
+- Wooden postal counter.
+- Shelves full of envelopes.
+- Parcels of different sizes.
+- A little clock.
+- A sleepy postal creature.
+- A letter sorting desk.
+- A locked door to the delivery workshop.
+
+Interactive objects:
+
+1. Main reception desk.
+2. Parcel collection shelf.
+3. Address book.
+4. Old postal bell.
+5. Locked drawer.
+6. Town map.
+7. Mysterious undelivered parcel.
+
+The player discovers the missing parcel and learns that its destination has disappeared.
+
+This area introduces movement, object interaction and inventory.
+
+## AREA B: THE DELIVERY WORKSHOP
+
+This is the main machinery and puzzle area.
+
+Visual atmosphere:
+
+- Animated conveyor belts.
+- Mechanical sorting arms.
+- Wooden gears.
+- Coloured parcel containers.
+- Moving platforms.
+- Hanging parcel labels.
+- Little mechanical helpers.
+
+Main gameplay:
+
+- Parcel routing.
+- Switch operation.
+- Gear manipulation.
+- Address matching.
+- Mechanical restoration.
+
+The workshop contains the first major puzzle.
+
+## AREA C: THE MUSIC GARDEN AND FINAL DELIVERY ROOM
+
+Visual atmosphere:
+
+- A miniature botanical garden.
+- Musical flowers.
+- Wind chimes.
+- A little music-box station.
+- A quiet delivery room.
+- Glowing letters.
+- A mysterious final mailbox.
+
+Main gameplay:
+
+- Music-box repair.
+- Melody reconstruction.
+- Hidden clue discovery.
+- Final letter assembly.
+- Secret delivery.
+
+The areas must connect logically.
+
+Doors and shortcuts should unlock as progression occurs.
+
+---
+
+# 06. SIGNATURE PUZZLE ONE: THE PARCEL ROUTING MACHINE
+
+This should be the game's most impressive mechanical interaction.
+
+Build an actual working parcel-sorting puzzle.
+
+## Appearance
+
+Create a beautiful animated wooden sorting machine with:
+
+- Conveyor belts.
+- Parcel entry point.
+- Multiple destination lanes.
+- Directional switches.
+- Rotating gates.
+- Mechanical levers.
+- Coloured address symbols.
+- Moving parcels.
+- Destination indicator lights.
+
+The machine should look physically believable.
+
+## Gameplay
+
+The player finds parcels with incomplete destination information.
+
+They must discover the correct destination by inspecting clues and operating the machinery.
+
+The player should be able to:
+
+- Activate and deactivate conveyor sections.
+- Rotate directional switches.
+- Operate mechanical levers.
+- Change the route of moving parcels.
+- Test different configurations.
+- Reset the machine.
+- Observe the consequences of their decisions.
+
+The objective is to route parcels to their correct destinations.
+
+A wrong route should produce a clear visual response.
+
+A correct route should trigger:
+
+- Parcel delivery animation.
+- Mechanical celebration.
+- Sound feedback.
+- Updated progress.
+- A recovered letter or musical fragment.
+
+Do not solve the puzzle automatically.
+
+Do not make the interaction simply selecting an answer from a list.
+
+Implement actual persistent machine state.
+
+## Difficulty
+
+Provide a gentle tutorial for the first interaction.
+
+Later challenges should require combining clues.
+
+---
+
+# 07. SIGNATURE PUZZLE TWO: THE MAGICAL MUSIC BOX
+
+This is our main musical puzzle.
+
+Do NOT build a generic piano.
+
+Build a beautiful interactive mechanical music box.
+
+## Visual appearance
+
+A miniature wooden music box with:
+
+- Rotating gears.
+- Musical pins.
+- A small rotating cylinder.
+- Illuminated notes.
+- Decorative flowers.
+- Mechanical switches.
+- A musical output indicator.
+
+## Gameplay
+
+The music box has stopped playing because its mechanism is misaligned.
+
+The player must:
+
+1. Inspect the music box.
+2. Discover clues around the environment.
+3. Rotate gears.
+4. Align mechanical components.
+5. Activate the correct note sequence.
+6. Listen to the resulting melody.
+
+Use actual drag interactions for the gear mechanism.
+
+Players must be able to rotate the components using mouse, touch or keyboard.
+
+The puzzle must respond immediately.
+
+When the correct configuration is reached:
+
+- Gears align.
+- The music box activates.
+- A beautiful original melody plays.
+- Musical particles appear.
+- A hidden compartment opens.
+- A recovered musical fragment is added to inventory.
+
+Provide useful hints after repeated unsuccessful attempts.
+
+Do not immediately reveal the answer.
+
+---
+
+# 08. SIGNATURE PUZZLE THREE: THE MISSING MELODY
+
+Build a playable musical memory and sequencing challenge.
+
+This should feel like a small original rhythm game.
+
+## Musical instruments
+
+Use four original synthesized sound types:
+
+1. Bell.
+2. Soft drum.
+3. Wooden percussion.
+4. Warm synth.
+
+Create four corresponding interactive sound pads.
+
+## Gameplay
+
+A short melody plays.
+
+Some notes are missing.
+
+The player must reproduce the sequence by activating the correct pads in the correct order.
+
+Features:
+
+- Animated pads.
+- Visual note indicators.
+- Sequence playback.
+- Player input recording.
+- Timing evaluation.
+- Correct and incorrect feedback.
+- Increasing difficulty.
+- Replay button.
+- Optional hint.
+
+Use keyboard controls:
+
+- A.
+- S.
+- K.
+- L.
+
+Also support mouse and touch.
+
+## Rhythm mode
+
+Include a short rhythm challenge where musical notes move towards a timing line.
+
+The player presses the appropriate control at the correct time.
+
+Judgement:
+
+- PERFECT.
+- GOOD.
+- MISS.
+
+Use Web Audio API scheduling for timing accuracy.
+
+Do not rely exclusively on animation frame timing.
+
+The player must be able to complete the game without professional musical knowledge.
+
+Include visual indicators so the challenge is accessible without hearing audio.
+
+---
+
+# 09. OPTIONAL PUZZLE: THE ADDRESS DECODER
+
+Build a smaller environmental investigation puzzle.
+
+The final letter has an incomplete address.
+
+The player discovers:
+
+- Torn envelope fragments.
+- Postal stamps.
+- Partial destination symbols.
+- Handwritten clues.
+- A town map.
+
+The player must reconstruct the missing address by matching the fragments.
+
+Implement drag-and-drop letter fragments or symbols into the correct slots.
+
+Correct placement updates the address.
+
+Wrong placement gives gentle feedback.
+
+This puzzle connects the story to the final delivery.
+
+---
+
+# 10. EXPLORATION AND INTERACTION SYSTEM
+
+Every important object should have a purpose.
+
+Interaction examples:
+
+- Inspect a letter.
+- Open a drawer.
+- Pick up a parcel.
+- Read an address.
+- Ring the postal bell.
+- Activate a conveyor.
+- Rotate a gear.
+- Inspect a mailbox.
+- Listen to a music box.
+- Discover a hidden compartment.
+
+When near an interactive object, display a small contextual prompt.
+
+Example:
+
+`E — Inspect letter`
+
+When interacting, show a beautiful contextual panel.
+
+Avoid generic browser alerts.
+
+Avoid making every interaction a text dialogue.
+
+The player should physically interact with important machinery.
+
+Create small animations for picking up and placing objects.
+
+Maintain consistent inventory state.
+
+---
+
+# 11. INVENTORY AND PROGRESSION
+
+Create an inventory system.
+
+Collectible items:
+
+- Undelivered parcel.
+- Torn letter.
+- Address fragment.
+- Music-box key.
+- Musical note fragments.
+- Postal stamps.
+- Hidden operator's note.
+- Final delivery seal.
+
+Inventory should display:
+
+- Item illustration.
+- Name.
+- Short description.
+- Collection status.
+
+Items must be collected through gameplay.
+
+Do not automatically award everything.
+
+Implement progression flags.
+
+Examples:
+
+- `parcelMachineRepaired`
+- `musicBoxRestored`
+- `melodyCompleted`
+- `addressRecovered`
+- `finalDeliveryUnlocked`
+
+Locked areas must become accessible only when their requirements are satisfied.
+
+Solved puzzles must remain solved.
+
+Persist game progress using localStorage where appropriate.
+
+Include a restart option with a confirmation step.
+
+---
+
+# 12. THE MYSTERY AND STORY
+
+This is an important part of the experience.
+
+The story should unfold through discovered letters and objects.
+
+Do not overwhelm players with lengthy dialogue.
+
+Create a few memorable characters.
+
+## Character one: Pip
+
+A tiny postal assistant.
+
+Personality:
+
+- Cheerful.
+- Curious.
+- Slightly forgetful.
+- Helpful.
+
+Pip provides basic instructions and hints.
+
+## Character two: Mallow
+
+A little creature responsible for the music garden.
+
+Personality:
+
+- Quiet.
+- Thoughtful.
+- Loves music.
+- Knows something about the missing delivery.
+
+Mallow gives clues through short interactions.
+
+## Character three: The Unknown Recipient
+
+Never introduce this character directly at the beginning.
+
+The player gradually discovers their identity through the letters.
+
+## Narrative clues
+
+Include:
+
+- A letter that was never sent.
+- A parcel with no address.
+- A torn photograph.
+- A missing postal record.
+- A music box that plays an incomplete melody.
+- A hidden note in the workshop.
+- An old delivery register.
+
+Each discovery should add context.
+
+## Final revelation
+
+The final delivery should reveal that the missing parcel was meant for someone who had been waiting for a particular melody and letter.
+
+The recovered musical fragments belong together.
+
+The final music should combine the notes recovered throughout the game.
+
+The emotional ending should be about a connection finally being completed.
+
+Do not make the story excessively sad or melodramatic.
+
+Aim for warmth, nostalgia and a satisfying sense of closure.
+
+## Secret ending
+
+Include one optional hidden discovery.
+
+For example, a secret mailbox behind the music garden that opens when the player finds a special stamp.
+
+It contains a second letter or additional musical recording.
+
+This should reward exploration without being necessary to complete the main game.
+
+---
+
+# 13. SOUND DESIGN AND ORIGINAL MUSIC
+
+Sound is one of the most important parts of THE LAST POST.
+
+Create an original sound identity using Web Audio API.
+
+Do not use copyrighted songs or commercial game soundtracks.
+
+## Ambient soundtrack
+
+Generate a gentle original background atmosphere.
+
+Use:
+
+- Soft piano-like tones.
+- Bell-like notes.
+- Gentle marimba.
+- Light percussion.
+- Warm synth pads.
+- Subtle nature ambience.
+
+The music should be cozy and whimsical.
+
+Different areas may have slightly different musical layers.
+
+## Sound effects
+
+Create original sounds for:
+
+- Parcel pickup.
+- Parcel placement.
+- Postal bell.
+- Envelope opening.
+- Paper movement.
+- Gear rotation.
+- Conveyor activation.
+- Switch activation.
+- Music-box winding.
+- Correct puzzle completion.
+- Incorrect puzzle attempt.
+- Letter discovery.
+- Door opening.
+- Secret discovery.
+- Final delivery.
+
+## Audio implementation
+
+Use Web Audio API.
+
+Generate sounds with oscillators, filters, noise buffers and gain envelopes.
+
+Do not depend on external paid APIs.
+
+Use appropriate attack and release envelopes.
+
+Avoid harsh, loud or repetitive effects.
+
+## Music progression
+
+The soundtrack should evolve as the player progresses.
+
+Each recovered musical fragment should add a layer to the final composition.
+
+At the final delivery, combine the recovered fragments into a satisfying original musical arrangement.
+
+## Audio controls
+
+- Start silent.
+- Require explicit user interaction before audio playback.
+- Visible mute/unmute button.
+- Volume slider.
+- No autoplay sound.
+- No sudden loud audio.
+- Respect browser audio restrictions.
+- Puzzles must remain playable with sound disabled.
+
+---
+
+# 14. USER INTERFACE AND UX
+
+Create a coherent, beautifully designed game interface.
+
+Do not make the game look like a conventional website dashboard.
+
+## Screen one: Opening screen
+
+Display:
+
+THE LAST POST
+
+THE MISSING MELODY
+
+An illustrated magical post office with floating letters and a warm glowing window.
+
+Buttons:
+
+- START DELIVERY
+- HOW TO PLAY
+- SOUND SETTINGS
+
+Include a short atmospheric introductory animation.
+
+The player should immediately understand that they are entering a game.
+
+## Screen two: Brief 404 introduction
+
+Display a small, integrated error notice:
+
+`DELIVERY ERROR: ADDRESS NOT FOUND`
+
+`The page you requested could not be delivered.`
+
+Then transition into the game.
+
+Keep a visible Home option.
+
+Do not make the 404 notice obscure the game.
+
+## Screen three: Exploration HUD
+
+Display:
+
+- Current area name.
+- Small inventory indicator.
+- Progress indicator.
+- Map button.
+- Sound controls.
+- Pause button.
+- Contextual interaction prompt.
+
+The HUD should be unobtrusive.
+
+## Screen four: Inventory
+
+Create a visually attractive inventory using illustrated item cards.
+
+Show collected and missing important items.
+
+## Screen five: Map
+
+Create a small illustrated map showing:
+
+- Post office.
+- Delivery workshop.
+- Music garden.
+- Locked and unlocked areas.
+
+Make the map interactive.
+
+## Screen six: Puzzle interfaces
+
+Each puzzle should have its own distinct visual design.
+
+Parcel machine:
+Wooden mechanism, moving parcels and visible switches.
+
+Music box:
+Mechanical gears, musical pins and rotating components.
+
+Melody reconstruction:
+Illuminated sound pads, musical indicators and timing line.
+
+Address decoder:
+Illustrated letter fragments and a postal map.
+
+Avoid using the same generic modal design for every puzzle.
+
+## Screen seven: Pause menu
+
+Include:
+
+- Resume.
+- Controls.
+- Sound settings.
+- Restart game.
+- Return Home.
+
+## Screen eight: Ending
+
+Create a beautiful final delivery animation.
+
+The final parcel reaches its recipient.
+
+The recovered musical fragments combine into the complete melody.
+
+Show a short narrative conclusion.
+
+Buttons:
+
+- PLAY AGAIN.
+- EXPLORE AGAIN.
+- RETURN HOME.
+
+---
+
+# 15. MICRO-INTERACTIONS AND ANIMATION
+
+The game should feel alive.
+
+Implement:
+
+- Buttons that respond when hovered.
+- Gentle button press animations.
+- Parcels that bounce when placed.
+- Letters that unfold.
+- Gears that rotate.
+- Conveyor belts that move.
+- Musical notes that float.
+- Glowing stamps.
+- Small character idle animations.
+- Ambient environmental movement.
+- Smooth screen transitions.
+- Satisfying success animations.
+
+Use animations with purpose.
+
+Do not overload the screen.
+
+Respect `prefers-reduced-motion`.
+
+---
+
+# 16. ACCESSIBILITY
+
+The game must be playable by visitors with different needs.
+
+Implement:
+
+- Keyboard movement.
+- Keyboard puzzle interaction.
+- Mouse support.
+- Touch controls.
+- Visible focus states.
+- Readable text.
+- Sufficient contrast.
+- Reduced-motion mode.
+- Visible audio mute.
+- Adjustable volume.
+- Visual musical indicators.
+- Instructions for all puzzle controls.
+- Screen-reader labels for interface buttons.
+
+The game must remain functional when audio is muted.
+
+The player should never need to guess undocumented controls.
+
+---
+
+# 17. RESPONSIVE DESIGN
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Test at 360px width.
+
+On smaller screens:
+
+- Scale the canvas appropriately.
+- Show virtual movement controls.
+- Use touch-friendly puzzle controls.
+- Prevent horizontal overflow.
+- Keep the Home button visible.
+- Keep essential information readable.
+- Adapt inventory and puzzle interfaces.
+
+Do not simply shrink the desktop interface until it becomes unusable.
+
+---
+
+# 18. TECHNICAL ARCHITECTURE
+
+Use a clean, maintainable React + Vite application.
+
+Recommended structure:
+
+src/
+  components/
+    HUD.jsx
+    Inventory.jsx
+    Map.jsx
+    InteractionPrompt.jsx
+    PauseMenu.jsx
+    HomeButton.jsx
+  game/
+    engine.js
+    world.js
+    player.js
+    camera.js
+    collision.js
+    interaction.js
+    gameState.js
+    progression.js
+  puzzles/
+    parcelRouting.js
+    musicBox.js
+    melodyPuzzle.js
+    addressDecoder.js
+  audio/
+    audioEngine.js
+    music.js
+    soundEffects.js
+  data/
+    characters.js
+    objects.js
+    dialogue.js
+  styles/
+    global.css
+    game.css
+    ui.css
+  App.jsx
+  main.jsx
+
+public/
+  assets/
+  audio/
+
+package.json
+index.html
+netlify.toml
+README.md
+
+You may adjust the structure if required.
+
+Important engineering requirements:
+
+- Keep game logic separate from UI logic.
+- Avoid one enormous React component.
+- Avoid duplicated event listeners.
+- Avoid memory leaks.
+- Clean up animation loops.
+- Manage audio contexts correctly.
+- Ensure state updates are consistent.
+- Make puzzle logic deterministic.
+- Keep movement responsive.
+- Avoid unnecessary external libraries.
+- Do not require external API keys.
+- Avoid external backend dependencies.
+
+Use locally generated assets wherever possible.
+
+---
+
+# 19. PERFORMANCE AND QUALITY ASSURANCE
+
+The game should load quickly.
+
+Avoid unnecessary libraries and huge assets.
+
+Implement:
+
+- Efficient Canvas rendering.
+- Appropriate pixel-art scaling.
+- Optimised animations.
+- Limited particle counts.
+- Lazy loading where appropriate.
+- Responsive asset sizing.
+- Stable audio scheduling.
+
+No broken asset paths.
+
+No console errors.
+
+No buttons that do nothing.
+
+No fake loading screens.
+
+No essential placeholder interactions.
+
+No nonfunctional puzzle interfaces.
+
+The entire main game must be completable.
+
+---
+
+# 20. OFFICIAL JUDGING RUBRIC STRATEGY
+
+The official rubric is:
+
+## A. Weirdness & Originality — 30 points
+
+Create a memorable original world.
+
+Our distinguishing features:
+
+- A magical postal service for impossible deliveries.
+- Parcels containing unfinished melodies.
+- A physical parcel-sorting mechanism.
+- A mechanical music-box puzzle.
+- A missing recipient mystery.
+- A final musical delivery.
+
+Avoid looking like a generic cute game template.
+
+## B. Helpfulness While Lost — 20 points
+
+Mandatory:
+
+- Clear 404 explanation.
+- Working Home button.
+- Working Back button.
+- Useful navigation.
+- Actual HTTP 404.
+
+A player who skips the game must still understand what happened and how to leave.
+
+## C. Craft & Code Quality — 20 points
+
+Deliver:
+
+- Working player movement.
+- Reliable collision.
+- Functional puzzles.
+- Consistent progression.
+- Clean repository.
+- Runnable README.
+- No broken assets.
+- No console errors.
+- Working deployment.
+
+## D. Delight & Interaction — 15 points
+
+Prioritise:
+
+- Physical puzzle mechanisms.
+- Music-box animation.
+- Musical sequencing.
+- Parcel movement.
+- Sound design.
+- Character animations.
+- Secret discoveries.
+- Satisfying ending.
+
+## E. Accessibility & Performance — 15 points
+
+Include:
+
+- Keyboard controls.
+- Touch controls.
+- Readable contrast.
+- Reduced motion.
+- Visible mute.
+- Fast loading.
+- Responsive design.
+
+Do not sacrifice technical compliance for visual effects.
+
+---
+
+# 21. OPTIONAL FEATURES — ONLY AFTER THE CORE GAME WORKS
+
+If time permits, add:
+
+1. A guestbook where visitors leave a tiny message for the next lost visitor.
+2. A hidden parcel with a secret stamp.
+3. A special animation when the player discovers the secret mailbox.
+4. A small delivery counter showing completed parcels.
+5. A second optional musical sequence.
+
+These are optional.
+
+Do not compromise the main experience to implement them.
+
+---
+
+# 22. GITHUB AND DEPLOYMENT
+
+Prepare everything for public submission.
+
+## GitHub
+
+Create a clean repository structure.
+
+The README must explain:
+
+- Game title.
+- Game description.
+- Story.
+- Controls.
+- Technologies.
+- Installation.
+- Development command.
+- Build command.
+- Deployment instructions.
+- HTTP 404 architecture.
+- Verification commands.
+- Audio implementation.
+- Puzzle mechanics.
+- AI tool disclosure.
+- Third-party asset credits.
+
+Do not invent repository URLs.
+
+## Netlify
+
+Prepare:
+
+- Working `netlify.toml`.
+- Correct build command.
+- Correct publish directory.
+- Post-build 404 document generation.
+- Correct asset paths.
+- No catch-all 200 rewrite.
+
+The public URL must load successfully.
+
+A judge must be able to type an invented URL and see the actual game with HTTP 404 status.
+
+## Required tests
+
+Test:
+
+[ ] `/` loads the game.
+
+[ ] A nonexistent shallow URL displays the game.
+
+[ ] A nonexistent shallow URL returns 404.
+
+[ ] A nonexistent nested URL displays the game.
+
+[ ] A nonexistent nested URL returns 404.
+
+[ ] Assets load from nested missing routes.
+
+[ ] Home works.
+
+[ ] Back works with a fresh-tab fallback.
+
+[ ] Player movement works.
+
+[ ] Collision works.
+
+[ ] Interactions work.
+
+[ ] Parcel routing puzzle works.
+
+[ ] Music box puzzle works.
+
+[ ] Melody puzzle works.
+
+[ ] Address puzzle works.
+
+[ ] Progression works.
+
+[ ] Ending works.
+
+[ ] Audio starts only after interaction.
+
+[ ] Mute works.
+
+[ ] Mobile controls work.
+
+[ ] Reduced motion works.
+
+[ ] 360px layout works.
+
+[ ] No console errors.
+
+[ ] Public repository is accessible.
+
+[ ] README is complete.
+
+[ ] AI disclosure is accurate.
+
+Do not mark a test as passed without actually testing it.
+
+---
+
+# 23. DEVELOPMENT PRIORITIES
+
+This is a time-limited solo hackathon project.
+
+Follow this priority order.
+
+## MUST BUILD
+
+1. Actual 404 architecture.
+2. Opening screen.
+3. Playable exploration world.
+4. Player movement and collision.
+5. Interactive parcel-routing machine.
+6. Interactive music box.
+7. Functional melody puzzle.
+8. Inventory and progression.
+9. Final delivery and ending.
+10. Home and Back navigation.
+11. Deployment configuration.
+
+## SHOULD BUILD
+
+1. Beautiful animations.
+2. Original audio.
+3. Address reconstruction.
+4. Character interactions.
+5. Hidden secret.
+6. Mobile polish.
+
+## OPTIONAL
+
+1. Guestbook.
+2. Additional collectible parcels.
+3. Extra rooms.
+4. Additional music tracks.
+
+If necessary, reduce the size of the world and simplify optional features.
+
+Never leave mandatory functionality unfinished to make room for optional content.
+
+---
+
+# 24. FINAL EXECUTION INSTRUCTIONS
+
+Now actually create and implement the application.
+
+Do not respond with a proposal.
+
+Do not respond with a tutorial.
+
+Do not generate only a static mockup.
+
+Do not stop after building the opening screen.
+
+Implement the playable game and its supporting files.
+
+Make reasonable creative decisions without requesting approval.
+
+The finished game should contain:
+
+- A beautiful original pixel-art world.
+- A controllable character.
+- Free exploration.
+- Functional collision.
+- Three connected playable areas.
+- A working parcel-routing puzzle.
+- A working mechanical music-box puzzle.
+- A playable musical reconstruction challenge.
+- Inventory.
+- Progression.
+- Environmental storytelling.
+- A memorable ending.
+- Original generated sound.
+- Responsive controls.
+- A genuine custom 404 implementation.
+- Deployment configuration.
+- A complete README.
+
+If an ambitious feature is not achievable, implement a simpler fully working alternative.
+
+At the end, provide:
+
+1. A summary of implemented features.
+2. Project file structure.
+3. Local development instructions.
+4. Production build instructions.
+5. Netlify deployment instructions.
+6. Actual HTTP 404 testing commands.
+7. Any remaining genuine limitations.
+
+Do not claim the site has been deployed if it has not.
+
+---
+
+# FINAL CREATIVE DIRECTION
+
+**THE LAST POST — THE MISSING MELODY**
+
+A little post office.
+
+A mysterious undelivered parcel.
+
+A world full of impossible deliveries.
+
+Mechanical puzzles, music boxes, moving parcels, hidden letters and an unfinished melody.
+
+The player enters because a page cannot be found.
+
+They stay because they have discovered a world worth exploring.
+
+And they leave only after completing a delivery that was waiting to happen.
+
+Build something that feels like a tiny, unforgettable indie game hidden inside the internet's most disappointing error page.
+
+**Make every interaction meaningful. Make every puzzle functional. Make the final delivery worth remembering.**

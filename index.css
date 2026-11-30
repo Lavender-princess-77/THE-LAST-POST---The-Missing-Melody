@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --parcel-cream: #FFF1D6;
+  --strawberry-pink: #F3B8AE;
+  --strawberry-deep: #C96A5E;
+  --butter-yellow: #F5D989;
+  --sage-green: #A9C5A0;
+  --sage-deep: #5B7E52;
+  --mint: #C7E1CF;
+  --berry-brown: #68434A;
+  --berry-ink: #472B30;
+  --lavender: #C7B6DB;
+  --lavender-deep: #7B6399;
+  --warm-white: #FFF9EB;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--parcel-cream);
+  color: var(--berry-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-postal {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pixel-crisp canvas scaling */
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle paper grain pattern */
+.paper-surface {
+  background-color: var(--warm-white);
+  background-image: radial-gradient(rgba(104, 67, 74, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Stamp perforated edge effect */
+.stamp-frame {
+  border: 2px solid var(--berry-brown);
+  box-shadow: 0 3px 0 rgba(104, 67, 74, 0.16);
+}
+
+/* Focus visibility for keyboard accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--berry-ink);
+  outline-offset: 2px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes letterDrift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) translateX(4px) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-letter-drift {
+  animation: letterDrift 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-letter-drift {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion .animate-float-slow,
+.reduced-motion .animate-letter-drift {
+  animation: none !important;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  transition-duration: 0.01ms !important;
+}
